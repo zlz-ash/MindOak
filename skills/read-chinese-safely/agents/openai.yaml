@@ -1,0 +1,5 @@
+version: 1
+interface:
+  display_name: Safe Chinese Read
+  short_description: Safely inspect Chinese text files
+  default_prompt: Safely inspect Chinese text or source files by verifying UTF-8 decoding before trusting terminal output.

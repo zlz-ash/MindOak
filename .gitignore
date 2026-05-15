@@ -1,0 +1,27 @@
+.ashloop/
+.pip-cache/
+
+# Secrets and local environment
+.env
+.env.*
+backend/.env
+
+# Local runtime data and storage paths
+backend/test-work/
+
+# Dependency and build outputs
+frontend/node_modules/
+frontend/dist/
+
+# Python cache and logs
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.log
+
+# Local editor or OS artifacts
+.DS_Store
+Thumbs.db
+
+# Markdown content should stay local
+*.md

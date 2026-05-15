@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ash Knowledge Workbench</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Ash Knowledge System</p>
+          <h1>Review Workbench</h1>
+        </div>
+        <div class="topbar-meta">
+          <span class="status-dot status-live"></span>
+          <span>Local backend</span>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="panel panel-intake" aria-labelledby="source-intake-title">
+          <div class="panel-header">
+            <div>
+              <p class="panel-kicker">Step 1</p>
+              <h2 id="source-intake-title">Source Intake</h2>
+            </div>
+            <p class="panel-copy">Capture a text or web source, normalize it, and stage a raw source note before knowledge review.</p>
+          </div>
+
+          <form id="ingest-form" class="intake-form">
+            <div class="field-grid">
+              <label class="field">
+                <span>Source Type</span>
+                <select name="kind">
+                  <option value="text">Text</option>
+                  <option value="web">Web</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Title</span>
+                <input type="text" name="title" placeholder="Cognitive Load Notes" required />
+              </label>
+
+              <label class="field">
+                <span>Topic Map</span>
+                <input type="text" name="topicMap" placeholder="[[MOCs/Learning]]" />
+              </label>
+
+              <label class="field">
+                <span>Source URL</span>
+                <input type="url" name="url" placeholder="https://example.com/article" />
+              </label>
+
+              <label class="field">
+                <span>Source Author</span>
+                <input type="text" name="sourceAuthor" placeholder="Author name" />
+              </label>
+            </div>
+
+            <label class="field field-body">
+              <span>Source Content</span>
+              <textarea
+                name="text"
+                rows="14"
+                placeholder="Paste the source text here..."
+                required
+              ></textarea>
+            </label>
+
+            <div class="action-row">
+              <button type="submit" class="btn btn-primary" id="preview-button">Preview Workflow</button>
+              <p class="helper-text" id="ingest-status">No source loaded yet.</p>
+            </div>
+          </form>
+
+          <div class="summary-strip" id="ingest-summary">
+            <article class="summary-card">
+              <span class="summary-label">Normalized Text</span>
+              <strong id="normalized-count">0 chars</strong>
+            </article>
+            <article class="summary-card">
+              <span class="summary-label">Source Patch</span>
+              <strong id="source-patch-count">0</strong>
+            </article>
+            <article class="summary-card">
+              <span class="summary-label">Knowledge Patches</span>
+              <strong id="knowledge-patch-count">0</strong>
+            </article>
+          </div>
+        </section>
+
+        <section class="panel panel-review" aria-labelledby="review-title">
+          <div class="panel-header">
+            <div>
+              <p class="panel-kicker">Step 2</p>
+              <h2 id="review-title">Review Workspace</h2>
+            </div>
+            <p class="panel-copy">Approve the raw source note first, then inspect each knowledge patch with diff, link warnings, and apply controls.</p>
+          </div>
+
+          <div class="review-columns">
+            <div class="review-sidebar">
+              <section class="subpanel" aria-labelledby="source-stage-title">
+                <div class="subpanel-header">
+                  <h3 id="source-stage-title">Raw Source Approval</h3>
+                  <span class="chip chip-muted" id="source-stage-state">Waiting</span>
+                </div>
+                <div id="source-stage" class="stacked-list empty-state">
+                  Source preview will appear here.
+                </div>
+              </section>
+
+              <section class="subpanel" aria-labelledby="knowledge-stage-title">
+                <div class="subpanel-header">
+                  <h3 id="knowledge-stage-title">Knowledge Patch Queue</h3>
+                  <span class="chip chip-muted" id="knowledge-queue-count">0 items</span>
+                </div>
+                <div id="knowledge-stage" class="stacked-list empty-state">
+                  Knowledge candidates will appear here after source preview.
+                </div>
+              </section>
+            </div>
+
+            <div class="review-main">
+              <section class="subpanel" aria-labelledby="extraction-title">
+                <div class="subpanel-header">
+                  <h3 id="extraction-title">Extraction Summary</h3>
+                </div>
+                <div id="extraction-panel" class="rich-block empty-state">
+                  Extraction output will appear here.
+                </div>
+              </section>
+
+              <section class="subpanel" aria-labelledby="diff-title">
+                <div class="subpanel-header">
+                  <h3 id="diff-title">Patch Diff</h3>
+                  <span class="chip chip-muted" id="selected-patch-state">No patch selected</span>
+                </div>
+                <div id="diff-panel" class="diff-grid empty-state">
+                  Select a patch to preview before approval.
+                </div>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel panel-results" aria-labelledby="results-title">
+          <div class="panel-header">
+            <div>
+              <p class="panel-kicker">Step 3</p>
+              <h2 id="results-title">Apply Results</h2>
+            </div>
+            <p class="panel-copy">Review applied results, generated machine notes, card status changes, and backlink follow-up items.</p>
+          </div>
+
+          <div class="results-grid">
+            <section class="subpanel" aria-labelledby="apply-log-title">
+              <div class="subpanel-header">
+                <h3 id="apply-log-title">Apply Log</h3>
+              </div>
+              <div id="apply-log" class="stacked-list empty-state">
+                No patches applied yet.
+              </div>
+            </section>
+
+            <section class="subpanel" aria-labelledby="machine-note-title">
+              <div class="subpanel-header">
+                <h3 id="machine-note-title">Generated Machine Note</h3>
+              </div>
+              <div id="machine-note-panel" class="rich-block empty-state">
+                Machine note output will appear here after apply.
+              </div>
+            </section>
+
+            <section class="subpanel" aria-labelledby="backlink-title">
+              <div class="subpanel-header">
+                <h3 id="backlink-title">Backlink Follow-up Queue</h3>
+                <span class="chip chip-warning" id="backlink-count">0 items</span>
+              </div>
+              <div id="backlink-queue" class="stacked-list empty-state">
+                No backlink impacts yet.
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+  </html>
